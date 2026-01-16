@@ -1,6 +1,11 @@
-require("dotenv").config();
+require("dotenv").config({
+  path: process.env.ENV_PATH,
+});
+
 const app = require("./app");
 
-app.listen(process.env.PORT, () => {
-  console.log("SAP Gateway corriendo en puerto", process.env.PORT);
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, () => {
+  console.log("SAP Gateway corriendo en puerto", PORT);
 });
